@@ -34,7 +34,8 @@ export async function registerServiceWorker() {
     
     return registration;
   } catch (e) {
-    console.error('Échec enregistrement SW:', e);
+    // SW registration failed (e.g., 404 on sw.js) — continue without offline support
+    console.warn('Service Worker indisponible, mode dégradé activé:', e.message);
     return null;
   }
 }

@@ -225,7 +225,7 @@ export function renderBadgeModal(badge, earnedDate) {
 export function renderTestimonyModal(badges, streak, favoriteVerse) {
   const finalBadge = badges[11];
   return `
-    <dialog id="testimony-modal" class="testimony-modal" aria-modal="true" aria-labelledby="testimony-modal-title">
+    <dialog id="testimony-modal" class="testimony-modal" aria-modal="true" aria-labelledby="testimony-modal-title" data-feature="share-testimony">
       <div class="modal-content testimony-canvas">
         <button class="modal-close" aria-label="Fermer">×</button>
         <h3 id="testimony-modal-title">Mon témoignage</h3>
