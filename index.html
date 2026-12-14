@@ -1,0 +1,188 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Discipulus 12 : Discipleship 12 Semaines Offline</title><meta name="description" content="Parcours guidé 12 semaines pour nouveaux convertis (Matadi/Boma). Vidéos locales, versets SM-2, défis, badges SVG. 100% offline, LocalStorage, PWA."><meta name="keywords" content="discipleship, offline-first, sm2, bible, matadi, pwa, localstorage, video-cache"><link rel="canonical" href="https://danymumbere.github.io/discipulus-12/"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0a7d6c"><meta property="og:type" content="website"><meta property="og:site_name" content="The Lamp's Mark"><meta property="og:title" content="Discipulus 12 : Discipleship 12 Semaines Offline"><meta property="og:description" content="Parcours guidé 12 semaines pour nouveaux convertis (Matadi/Boma). Vidéos locales, versets SM-2, défis, badges SVG. 100% offline, LocalStorage, PWA."><meta property="og:url" content="https://danymumbere.github.io/discipulus-12/"><meta property="og:image" content="https://danymumbere.github.io/discipulus-12/og.svg"><meta property="og:image:alt" content="Discipulus 12 : Discipleship 12 Semaines Offline"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Discipulus 12 : Discipleship 12 Semaines Offline"><meta name="twitter:description" content="Parcours guidé 12 semaines pour nouveaux convertis (Matadi/Boma). Vidéos locales, versets SM-2, défis, badges SVG. 100% offline, LocalStorage, PWA."><meta name="twitter:image" content="https://danymumbere.github.io/discipulus-12/og.svg"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Discipulus 12 : Discipleship 12 Semaines Offline","description":"Parcours guidé 12 semaines pour nouveaux convertis (Matadi/Boma). Vidéos locales, versets SM-2, défis, badges SVG. 100% offline, LocalStorage, PWA.","url":"https://danymumbere.github.io/discipulus-12/","applicationCategory":"LifestyleApplication","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"The Lamp's Mark","url":"https://thelampsmark.pages.dev/"}}</script><link rel="stylesheet" href="style.css"></head><body><nav class="nav" role="navigation" aria-label="Navigation principale">
+  <button id="nav-home" class="nav-btn" data-feature="home-dashboard" aria-label="Accueil - Tableau de bord">Accueil</button>
+  <button id="nav-week" class="nav-btn" data-feature="week-curriculum" aria-label="Semaine - Contenu du parcours">Semaine</button>
+  <button id="nav-verse" class="nav-btn" data-feature="verse-sm2" aria-label="Verset - Révision SM-2">Verset</button>
+  <button id="nav-challenge" class="nav-btn" data-feature="daily-challenge" aria-label="Défis - Suivi quotidien">Défis</button>
+  <button id="nav-badges" class="nav-btn" data-feature="badge-collection" aria-label="Badges - Collection">Badges</button>
+  <button id="nav-settings" class="nav-btn" data-feature="progress-persistence" aria-label="Paramètres - Données">Paramètres</button>
+  <div id="offline-status-indicator" class="offline-indicator" aria-live="polite" aria-label="Statut de connexion" data-feature="offline-manager">
+    <span class="indicator-dot" aria-hidden="true"></span>
+    <span class="indicator-text">En ligne</span>
+  </div>
+</nav>
+
+<main class="main" role="main" data-feature="accessibility-mobile">
+  <section id="section-home" class="section active" data-feature="home-dashboard" aria-labelledby="home-title">
+    <h1 id="home-title" class="section-title">Tableau de bord</h1>
+    <div class="dashboard-grid">
+      <div class="card progress-card">
+        <h2>Progression globale</h2>
+        <div id="progress-ring-overall" class="progress-ring" role="img" aria-label="Progression globale 0 pourcent">
+          <svg class="progress-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="progress-ring-bg" cx="60" cy="60" r="54" fill="none" stroke-width="12"></circle>
+            <circle class="progress-ring-fg" cx="60" cy="60" r="54" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="339.29" stroke-dashoffset="339.29" style="transform: rotate(-90deg); transform-origin: center;"></circle>
+          </svg>
+          <div class="progress-ring-label">
+            <span id="progress-percent">0%</span>
+            <span class="progress-ring-sub">semaines complétées</span>
+          </div>
+        </div>
+      </div>
+      <div class="card stats-card">
+        <h2>Statistiques</h2>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span id="stat-verses-learned" class="stat-value">0</span>
+            <span class="stat-label">Versets mémorisés</span>
+          </div>
+          <div class="stat-item">
+            <span id="stat-challenges-done" class="stat-value">0</span>
+            <span class="stat-label">Défis validés</span>
+          </div>
+          <div class="stat-item">
+            <span id="stat-badges-earned" class="stat-value">0</span>
+            <span class="stat-label">Badges gagnés</span>
+          </div>
+        </div>
+      </div>
+      <div class="card action-card">
+        <h2>Continuer</h2>
+        <p id="current-week-info" class="week-info">Semaine 1 : Assurance du salut</p>
+        <button id="btn-continue-week" class="btn btn-primary btn-large" aria-label="Continuer vers la semaine active">Continuer ma semaine</button>
+        <button id="btn-share-testimony" class="btn btn-secondary btn-large" aria-label="Générer ma carte de témoignage">Mon témoignage</button>
+        <div id="week-list-home" class="week-list-home"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-week" class="section" data-feature="week-curriculum" aria-labelledby="week-title">
+    <h1 id="week-title" class="section-title">Semaine 1 : Assurance du salut</h1>
+    <div class="week-content">
+      <div class="card video-card" data-feature="video-player">
+        <h2>Vidéo de la semaine</h2>
+        <div id="video-container" class="video-container"> 
+          <video id="week-video" class="week-video" controls preload="metadata" aria-label="Vidéo de la semaine 1">
+            <source src="" type="video/mp4">
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        <div class="video-controls">
+          <button id="btn-download-video" class="btn btn-secondary" aria-label="Télécharger la vidéo pour visionnage hors-ligne">
+            <span class="btn-icon" aria-hidden="true">⬇</span>
+            Télécharger vidéo (8 Mo)
+          </button>
+          <span id="video-offline-badge" class="offline-badge hidden" aria-label="Vidéo disponible hors-ligne">✓ Disponible hors-ligne</span>
+        </div>
+        <p id="video-fallback" class="video-fallback hidden"><a href="" target="_blank" rel="noopener">Lien direct vers la vidéo (Archive.org)</a></p>
+      </div>
+      <div class="card verse-card">
+        <h2>Verset à mémoriser</h2>
+        <blockquote id="verse-display-week" class="verse-display" aria-label="Verset de la semaine">
+          <p class="verse-text"></p>
+          <cite class="verse-ref"></cite>
+        </blockquote>
+      </div>
+      <div class="card challenge-card">
+        <h2>Défi du jour</h2>
+        <p id="challenge-text-week" class="challenge-text"></p>
+      </div>
+      <div class="card badge-card">
+        <h2>Badge à gagner</h2>
+        <div id="badge-preview-week" class="badge-preview" aria-label="Aperçu du badge de la semaine"></div>
+      </div>
+      <div class="card validation-card">
+        <button id="btn-mark-week-done" class="btn btn-primary btn-large" aria-label="Valider cette semaine et débloquer la suivante">Valider la semaine</button>
+        <p id="week-locked-notice" class="locked-notice hidden">Semaine verrouillée — complétez la semaine précédente</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="section-verse" class="section" data-feature="verse-sm2" aria-labelledby="verse-title">
+    <h1 id="verse-title" class="section-title">Révision SM-2</h1>
+    <div class="card sm2-card">
+      <div class="verse-display-sm2">
+        <p id="verse-text-sm2" class="verse-text-sm2" aria-label="Texte du verset à réviser"></p>
+        <cite id="verse-ref-sm2" class="verse-ref-sm2"></cite>
+      </div>
+      <button id="btn-reveal-answer" class="btn btn-primary" aria-label="Révéler ou masquer la réponse" aria-pressed="false">Révéler</button>
+      <div id="sm2-rating-group" class="sm2-rating-group" role="group" aria-label="Noter votre rappel de 0 à 5" hidden>
+        <button class="sm2-rating-btn" data-rating="0" aria-label="0 - Blackout : oubli total">0</button>
+        <button class="sm2-rating-btn" data-rating="1" aria-label="1 - Incorrect : réponse fausse">1</button>
+        <button class="sm2-rating-btn" data-rating="2" aria-label="2 - Difficile : rappel difficile">2</button>
+        <button class="sm2-rating-btn" data-rating="3" aria-label="3 - Correct avec difficulté">3</button>
+        <button class="sm2-rating-btn" data-rating="4" aria-label="4 - Correct facile">4</button>
+        <button class="sm2-rating-btn" data-rating="5" aria-label="5 - Perfect : rappel parfait">5</button>
+      </div>
+      <time id="next-review-date" class="next-review" datetime="" aria-label="Prochaine révision programmée"></time>
+    </div>
+  </section>
+
+  <section id="section-challenge" class="section" data-feature="daily-challenge" aria-labelledby="challenge-title">
+    <h1 id="challenge-title" class="section-title">Défis quotidiens</h1>
+    <div class="card streak-card">
+      <div id="streak-counter" class="streak-counter" aria-label="Série de jours consécutifs">
+        <span class="streak-flame" aria-hidden="true">🔥</span>
+        <span class="streak-value" id="streak-value">0</span>
+        <span class="streak-label">jours</span>
+      </div>
+      <p class="streak-desc">Série de jours consécutifs avec au moins un défi validé</p>
+    </div>
+    <div class="card challenges-card">
+      <ul id="challenge-list-today" class="challenge-list" role="list" aria-label="Liste des 7 défis de la semaine"></ul>
+    </div>
+  </section>
+
+  <section id="section-badges" class="section" data-feature="badge-collection" aria-labelledby="badges-title">
+    <h1 id="badges-title" class="section-title">Collection de badges</h1>
+    <ul id="badge-grid" class="badge-grid" role="list" aria-label="Grille des 12 badges du parcours"></ul>
+  </section>
+
+  <section id="section-settings" class="section" data-feature="progress-persistence" aria-labelledby="settings-title">
+    <h1 id="settings-title" class="section-title">Paramètres & Données</h1>
+    <div class="card settings-card">
+      <h2>Sauvegarde des données</h2>
+      <p>Exportez votre progression pour la sauvegarder ou la transférer sur un autre appareil.</p>
+      <div class="settings-actions">
+        <button id="btn-export-data" class="btn btn-primary" aria-label="Exporter toutes mes données au format JSON">Exporter mes données (JSON)</button>
+        <label class="btn btn-secondary import-label">
+          Importer des données
+          <input id="btn-import-data" type="file" accept="application/json" hidden aria-label="Choisir un fichier JSON à importer">
+        </label>
+      </div>
+    </div>
+    <div class="card settings-card danger-zone">
+      <h2>Zone de danger</h2>
+      <p>Cette action est irréversible. Toutes vos données (progression, versets, défis, badges, série) seront effacées.</p>
+      <button id="btn-clear-data" class="btn btn-danger" aria-label="Réinitialiser toutes les données de l'application">Tout réinitialiser</button>
+    </div>
+    <div class="card settings-card">
+      <h2>Informations</h2>
+      <p>Discipulus 12 — Parcours balisé de 12 semaines</p>
+      <p>Version 1.0.0 — Données stockées localement dans votre navigateur</p>
+      <p id="storage-info" class="storage-info" data-feature="offline-manager" aria-label="Informations de stockage hors-ligne">Calcul du stockage...</p>
+    </div>
+  </section>
+</main>
+
+<div id="badge-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="badge-modal-title" hidden>
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Fermer la modale">×</button>
+    <h2 id="badge-modal-title"></h2>
+    <div id="badge-modal-svg" class="badge-modal-svg"></div>
+    <p id="badge-modal-date"></p>
+    <p id="badge-modal-verse"></p>
+    <button id="badge-modal-share" class="btn btn-primary" aria-label="Partager ce badge">Partager</button>
+  </div>
+</div>
+
+<div id="testimony-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="testimony-modal-title" hidden>
+  <div class="modal-content testimony-modal-content">
+    <button class="modal-close" aria-label="Fermer la modale">×</button>
+    <h2 id="testimony-modal-title">Mon témoignage</h2>
+    <canvas id="testimony-canvas" class="testimony-canvas" aria-label="Carte de témoignage générée"></canvas>
+    <div class="testimony-controls">
+      <button id="btn-download-testimony" class="btn btn-primary" aria-label="Télécharger l'image du témoignage">Télécharger l'image</button>
+      <button id="btn-share-testimony-native" class="btn btn-secondary" aria-label="Partager via le partage natif">Partager</button>
+    </div>
+  </div>
+</div><footer class="tlm"><p>Créé par <a href="https://thelampsmark.pages.dev/" target="_blank" rel="noopener">The Lamp's Mark</a></p><p>Cette application est gratuite. Pour la soutenir : mobile money Africell <strong>0906253050</strong></p><p><a href="https://wa.me/?text=Discipulus%2012%20%3A%20Discipleship%2012%20Semaines%20Offline%20https%3A%2F%2Fdanymumbere.github.io%2Fdiscipulus-12%2F" target="_blank" rel="noopener">Partager sur WhatsApp</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdanymumbere.github.io%2Fdiscipulus-12%2F" target="_blank" rel="noopener">Facebook</a> · <button type="button" id="tlm-share">Partager</button></p></footer><script>document.getElementById('tlm-share').onclick=()=>navigator.share?navigator.share({title:document.title,url:location.href}):navigator.clipboard.writeText(location.href).then(()=>alert('Lien copié'))</script><script type="module" src="js/app.js"></script></body></html>
