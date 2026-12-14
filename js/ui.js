@@ -375,7 +375,7 @@ export function trapFocus(element) {
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
   
-  element.addEventListener('keydown', function handleTab(e) {
+  function handleTab(e) {
     if (e.key !== 'Tab') return;
     if (e.shiftKey) {
       if (document.activeElement === first) {
@@ -388,8 +388,9 @@ export function trapFocus(element) {
         first.focus();
       }
     }
-  });
+  }
   
+  element.addEventListener('keydown', handleTab);
   first?.focus();
   return () => element.removeEventListener('keydown', handleTab);
 }
